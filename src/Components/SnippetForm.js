@@ -1,11 +1,11 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { Moon, Sun } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 
 const SnippetForm = () => {
   const BIN_URL = "https://api.jsonbin.io/v3/b/68ef8e8b43b1c97be969651e"
 
-  const [darkMode, setDarkMode] = useState(true)
+  const [darkMode, setDarkMode] = useState(false)
   const [formData, setFormData] = useState({
     title: "",
     code: "",

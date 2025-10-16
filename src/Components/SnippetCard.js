@@ -20,7 +20,7 @@ const SnippetCard = ({ snippet, darkMode }) => {
             </div>
 
             <textarea
-                className="text-sm w-full h-[15rem] bg-gray-900 text-gray-100 p-3 rounded-lg overflow-x-auto"
+                className={` ${darkMode ? "bg-gray-800 text-gray-200" : "bg-white !text-gray-700"}text-sm w-full h-[15rem] p-3 rounded-lg overflow-x-auto`}
                 value={snippet.code}
             >
                 {/* <code>{snippet.code}</code> */}

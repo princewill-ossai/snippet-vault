@@ -1,13 +1,15 @@
 import React, { useEffect, useState } from "react";
 import { Plus, Search, Moon, Sun } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import SnippetCard from "../Components/SnippetCard";
 
 const Home = () => {
     const [darkMode, setDarkMode] = useState(true)
     const [searchTerm, setSearchTerm] = useState("")
     const [snippet, setSnippet] = useState([])
+    const [message, setMessage] = useState("")
     const decodedKey = atob(process.env.REACT_APP_API_KEY_BASE64);
+    const navigate = useNavigate();
   
 
     useEffect(() => {
@@ -33,12 +35,20 @@ const Home = () => {
         snippet.tags.some(tag => tag.toLowerCase().includes(searchTerm.toLowerCase())
         ))
 
+        const handleShowMsg = () => {
+            if (!message) {
+                setTimeout(() => {
+                    navigate("/snippet-form");
+                }, 1000);
+            }
+        }
+
     return (
         <div className={`${darkMode ? "bg-[#0f172a] text-gray-100" : "bg-white text-gray-800"} min-h-screen`}>
             <header className="flex flex-wrap items-center justify-between px-6 py-4 border-b border-gray-700">
                 <h1 className="text-2xl font-bold tracking-wide">SnippetVault</h1>
 
-                <div className="flex items-center gap-2 bg-gray-800 px-3 py-2 rounded-xl w-1/3">
+                <div className="flex items-center gap-2 bg-gray-500 px-3 py-2 rounded-xl w-1/3">
                     <Search size={18} />
                     <input
                         type="text"
@@ -51,23 +61,22 @@ const Home = () => {
 
                 <div className="flex items-center gap-3">
                     <button
-                        onClick={() => alert("Add Snippet modal coming soon")}
+                        onClick={handleShowMsg}
                         className="bg-indigo-600 hover:bg-indigo-500 px-4 py-2 rounded-lg font-medium"
                     >
-                        <Link to="/snippet-form">
                             <Plus className="inline-block mr-1" size={16} /> Add Snippet
-                        </Link>
                     </button>
 
                     <button
                         onClick={() => setDarkMode(!darkMode)}
-                        className="p-2 rounded-lg bg-gray-700 hover:bg-gray-600"
+                        className="p-2 rounded-lg bg-gray-700 text-white hover:bg-gray-600"
                     >
                         {darkMode ? <Sun size={18} /> : <Moon size={18} />}
                     </button>
                 </div>
             </header>
 
+            <div className="absolute w-full text-white font-bold"><p className=" bg-green-400 m-auto px-5 rounded-lg text-center w-[17rem]">{message}</p></div>
             {/* Snippet Grid */}
             <main className="p-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                 {filteredSnippets.length > 0 ? (
